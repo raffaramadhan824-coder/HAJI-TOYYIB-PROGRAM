@@ -1,5 +1,4 @@
-﻿
-Imports System.Data.OleDb
+﻿Imports System.Data.OleDb
 
 Public Class Form1
 
@@ -19,6 +18,7 @@ Public Class Form1
 
     '========================================
     ' LOGIN
+    ' PASSWORD MENGGUNAKAN TEKS BIASA
     '========================================
     Private Sub btnLogin_Click(
         sender As Object,
@@ -49,7 +49,7 @@ Public Class Form1
                 conn.Open()
 
                 Dim sql As String =
-                    "SELECT ID_User, Username, Password_Hash, " &
+                    "SELECT ID_User, Username, [Password], " &
                     "Role_User, No_ID_Kasir " &
                     "FROM USER_LOGIN " &
                     "WHERE Username = ? AND Status_Aktif = True"
@@ -65,37 +65,45 @@ Public Class Form1
 
                             MessageBox.Show(
                                 "Username tidak ditemukan atau akun nonaktif.",
-                                "Login Gagal"
+                                "Login Gagal",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning
                             )
 
                             Return
 
                         End If
 
+                        'Mengambil password langsung dari database
                         Dim passwordDB As String =
-                            Convert.ToString(reader("Password_Hash"))
+                            Convert.ToString(reader("Password"))
 
                         Dim roleDB As String =
                             Convert.ToString(reader("Role_User"))
 
-                        Dim hashInput As String =
-                            HashPassword(password)
-
+                        '========================================
+                        ' MEMBANDINGKAN PASSWORD BIASA
+                        '========================================
                         If Not String.Equals(
+                            password,
                             passwordDB,
-                            hashInput,
-                            StringComparison.OrdinalIgnoreCase
+                            StringComparison.Ordinal
                         ) Then
 
                             MessageBox.Show(
                                 "Password yang kamu masukkan salah.",
-                                "Login Gagal"
+                                "Login Gagal",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning
                             )
 
                             Return
 
                         End If
 
+                        '========================================
+                        ' VALIDASI ROLE
+                        '========================================
                         If Not String.Equals(
                             role,
                             roleDB,
@@ -104,13 +112,18 @@ Public Class Form1
 
                             MessageBox.Show(
                                 "Role yang dipilih tidak sesuai akun.",
-                                "Login Gagal"
+                                "Login Gagal",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning
                             )
 
                             Return
 
                         End If
 
+                        '========================================
+                        ' MENYIMPAN SESSION PENGGUNA
+                        '========================================
                         CurrentUserId =
                             Convert.ToInt32(reader("ID_User"))
 
@@ -120,10 +133,14 @@ Public Class Form1
                         CurrentRole = roleDB
 
                         If IsDBNull(reader("No_ID_Kasir")) Then
+
                             CurrentKasirId = ""
+
                         Else
+
                             CurrentKasirId =
                                 Convert.ToString(reader("No_ID_Kasir"))
+
                         End If
 
                     End Using
@@ -132,6 +149,9 @@ Public Class Form1
 
             End Using
 
+            '========================================
+            ' LOGIN BERHASIL
+            '========================================
             MessageBox.Show(
                 "Login berhasil. Selamat datang, " &
                 CurrentUsername & "!",
@@ -142,6 +162,9 @@ Public Class Form1
 
             Me.Hide()
 
+            '========================================
+            ' NAVIGASI BERDASARKAN ROLE
+            '========================================
             If CurrentRole.Equals(
                 "Kasir",
                 StringComparison.OrdinalIgnoreCase
@@ -160,11 +183,24 @@ Public Class Form1
                     frm.ShowDialog(Me)
                 End Using
 
+            Else
+
+                MessageBox.Show(
+                    "Role pengguna tidak dikenali.",
+                    "Login Gagal",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                )
+
             End If
 
+            '========================================
+            ' KEMBALI KE FORM LOGIN
+            '========================================
             LogoutRequested = False
 
             Me.Show()
+
             txtPassword.Clear()
             txtUsername.Focus()
 
@@ -201,4 +237,3 @@ Public Class Form1
     End Sub
 
 End Class
-

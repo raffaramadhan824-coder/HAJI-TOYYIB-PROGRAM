@@ -1,13 +1,13 @@
-﻿
-Imports System.Data.OleDb
+﻿Imports System.Data.OleDb
 Imports System.IO
-Imports System.Security.Cryptography
-Imports System.Text
 Imports System.Linq
 Imports System.Globalization
 
 Module Module1
 
+    '========================================
+    ' SESSION PENGGUNA
+    '========================================
     Public CurrentUserId As Integer = 0
     Public CurrentUsername As String = ""
     Public CurrentRole As String = ""
@@ -16,6 +16,9 @@ Module Module1
 
     Public LogoutRequested As Boolean = False
 
+    '========================================
+    ' KONFIGURASI DATABASE
+    '========================================
     Public Const DB_FILE As String = "Database Haji toyyib.accdb"
     Public Const OWNER_ID As String = "PM01"
 
@@ -28,9 +31,11 @@ Module Module1
             Path.Combine(Application.StartupPath, DB_FILE)
 
         If Not File.Exists(lokasiDB) Then
+
             Throw New FileNotFoundException(
                 "Database tidak ditemukan: " & lokasiDB
             )
+
         End If
 
         Dim connectionString As String =
@@ -39,25 +44,6 @@ Module Module1
             "Persist Security Info=False;"
 
         Return New OleDbConnection(connectionString)
-
-    End Function
-
-    '========================================
-    ' HASH PASSWORD SHA256
-    '========================================
-    Public Function HashPassword(password As String) As String
-
-        Using sha As SHA256 = SHA256.Create()
-
-            Dim bytes As Byte() =
-                Encoding.UTF8.GetBytes(password)
-
-            Dim hash As Byte() = sha.ComputeHash(bytes)
-
-            Return BitConverter.ToString(hash).
-                Replace("-", "").ToLowerInvariant()
-
-        End Using
 
     End Function
 
@@ -79,9 +65,11 @@ Module Module1
     Public Function ParseRupiah(teks As String) As Decimal
 
         Dim angka As String =
-            New String(teks.Where(
-                Function(c) Char.IsDigit(c)
-            ).ToArray())
+            New String(
+                teks.Where(
+                    Function(c) Char.IsDigit(c)
+                ).ToArray()
+            )
 
         Dim hasil As Decimal = 0
 
@@ -103,7 +91,7 @@ Module Module1
     End Function
 
     '========================================
-    ' RIWAYAT KOREKSI
+    ' MENYIMPAN RIWAYAT KOREKSI
     '========================================
     Public Sub CatatRiwayat(
         jenisData As String,
@@ -114,9 +102,11 @@ Module Module1
     )
 
         If CurrentUserId <= 0 Then
+
             Throw New Exception(
                 "Session pengguna belum tersedia."
             )
+
         End If
 
         Using conn As OleDbConnection = BuatKoneksi()
@@ -157,14 +147,25 @@ Module Module1
 
         parentForm.Hide()
 
-        childForm.ShowDialog(parentForm)
-        childForm.Dispose()
+        Try
 
-        If LogoutRequested Then
-            parentForm.Close()
-        Else
-            parentForm.Show()
-        End If
+            childForm.ShowDialog(parentForm)
+
+        Finally
+
+            childForm.Dispose()
+
+            If LogoutRequested Then
+
+                parentForm.Close()
+
+            Else
+
+                parentForm.Show()
+
+            End If
+
+        End Try
 
     End Sub
 
@@ -183,18 +184,22 @@ Module Module1
     '========================================
     Public Sub AturLayerKonten(konten As Panel)
 
-        'Letakkan semua panel latar di belakang
+        'Meletakkan panel latar di belakang
         For Each kontrol As Control In konten.Controls
+
             If TypeOf kontrol Is Panel Then
                 kontrol.SendToBack()
             End If
+
         Next
 
-        'Letakkan komponen isi di depan panel latar
+        'Meletakkan komponen isi di depan
         For Each kontrol As Control In konten.Controls
+
             If Not TypeOf kontrol Is Panel Then
                 kontrol.BringToFront()
             End If
+
         Next
 
     End Sub
