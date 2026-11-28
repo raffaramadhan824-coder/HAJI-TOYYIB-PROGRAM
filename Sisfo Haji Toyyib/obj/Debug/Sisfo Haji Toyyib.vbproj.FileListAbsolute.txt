@@ -1,0 +1,19 @@
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\bin\Debug\Database Haji toyyib.accdb
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\bin\Debug\Sisfo Haji Toyyib.exe.config
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\bin\Debug\Sisfo Haji Toyyib.exe
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\bin\Debug\Sisfo Haji Toyyib.pdb
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\bin\Debug\Sisfo Haji Toyyib.xml
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo_Haji_Toyyib.Form1.resources
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo_Haji_Toyyib.Form2.resources
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo_Haji_Toyyib.Form3.resources
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo_Haji_Toyyib.Form4.resources
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo_Haji_Toyyib.Form5.resources
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo_Haji_Toyyib.Form6.resources
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo_Haji_Toyyib.Form7.resources
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo_Haji_Toyyib.Form8.resources
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo_Haji_Toyyib.Resources.resources
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo Haji Toyyib.vbproj.GenerateResource.cache
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo Haji Toyyib.vbproj.CoreCompileInputs.cache
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo Haji Toyyib.exe
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo Haji Toyyib.xml
+D:\APSI Matkul\Program\Program Penyetan Haji Toyyib\Sistem-Informasi-Haji-Toyyib\Sisfo Haji Toyyib\obj\Debug\Sisfo Haji Toyyib.pdb
